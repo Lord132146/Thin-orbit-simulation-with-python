@@ -16,6 +16,11 @@ class MassPoint:
         self.acceleration[0] = force[0]
         self.acceleration[1] = force[1]
 
+        self.velocity[0] += self.acceleration[0]
+        self.velocity[1] += self.acceleration[1]
 
-        pass
+        self.pos[0] += self.velocity[0]
+        self.pos[1] += self.velocity[1]
+
+        
         
