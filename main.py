@@ -1,6 +1,8 @@
 import math
 import pygame
 
+from AtronomicalObjects.MassPoint import MassPoint
+
 WIDTH = 800
 HEIGHT = 600
 
@@ -15,7 +17,9 @@ class App:
 
         # Create window
         self.screen = pygame.display.set_mode((self.width, self.height))
-        pygame.display.set_caption("Comet simulation")
+        pygame.display.set_caption("Orbit around a thin ring simulation")
+
+        self.pointMass = MassPoint(50,50)
 
         # Clock for FPS
         self.clock = pygame.time.Clock()
@@ -33,7 +37,7 @@ class App:
         # Fill background
         self.screen.fill((30, 30, 40))
 
-
+        self.pointMass.draw(self.screen)
 
 
         # Update display

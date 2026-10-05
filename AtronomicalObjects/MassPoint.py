@@ -1,13 +1,21 @@
+import pygame
+
 class MassPoint:
-    def __init__(self,xpos,ypos):
-        self.pos = [xpos,ypos]
+    def __init__(self,xpos,zpos):
+        self.pos = [xpos,zpos]
         self.velocity = [0,0]
-        self.acceleration = []
+        self.acceleration = [0,0]
+        self.mass = 1
+        self.radius = 20
 
 
-    def draw(self):
-        pass
+    def draw(self,screen):
+        pygame.draw.circle(screen,"grey",self.pos,self.radius)
 
-    def update(self):
+    def update(self,force):
+        self.acceleration[0] = force[0]
+        self.acceleration[1] = force[1]
+
+
         pass
         
