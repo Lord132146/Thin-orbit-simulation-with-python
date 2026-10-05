@@ -27,10 +27,17 @@ class App:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
-    def update():
+    def update(self):
         pass
-    def draw():
-        pass
+    def draw(self):
+        # Fill background
+        self.screen.fill((30, 30, 40))
+
+
+
+
+        # Update display
+        pygame.display.flip()
     def run(self):
         while self.running:
             self.handle_events()
