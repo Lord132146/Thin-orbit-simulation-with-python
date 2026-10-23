@@ -7,6 +7,7 @@ class MassPoint:
         self.acceleration = [0,0]
         self.mass = 1
         self.radius = 20
+        self.trail = []
 
 
     def draw(self,screen):
