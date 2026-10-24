@@ -33,6 +33,8 @@ class App:
                 self.running = False
     def update(self):
         self.pointMass.update([0.1,0])
+
+        
     def draw(self):
         # Fill background
         self.screen.fill((30, 30, 40))
