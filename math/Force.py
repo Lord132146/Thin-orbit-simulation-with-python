@@ -1,52 +1,63 @@
 import math
 import numpy as np
 
-G = 1.0
-M = 1.0
+G = 1000.0
+M = 1000.0
 
-X = 1.0
-Z = 1.0
+X = 10.0
+Z = 10.0
 
-F0 = 1.0
-E0 = 1.0
+F0 = 100.00
+E0 = 100.0
 Pi = math.pi
 
 class Force:
     def __init__(self):
         self.center = [400,300]
+        self.X = 1.0
+        self.Z = 1.0
 
     #x is angle
     
-    def V(x):
-        a = 1/math.sqrt(1+X**2+Z**2-2*X*math.cos(x))
+    def V(self,x):
+        a = 1/math.sqrt(1+self.X**2+self.Z**2-2*self.X*math.cos(x))
 
         return (E0 / (2*Pi))* a
 
 
-    def F_x(x):
-        a = (math.cos(x)-X)/(math.sqrt(1+X**2+Z**2-2*X*math.cos(x)))**3
+    def F_x(self,x):
+        if self.Z == 0:
+            return 0
+        
+        a = (math.cos(x)-self.X)/(math.sqrt(1+self.X**2+self.Z**2-2*self.X*math.cos(x)))**3
         return (F0 / (2*Pi))* a
 
-    def F_z(x):
-        a = Z/(math.sqrt(1+X**2+Z**2-2*X*math.cos(x)))**3
+    def F_z(self,x):
+        if self.Z == 0:
+            return 0
+        a = self.Z/(math.sqrt(1+self.X**2+self.Z**2-2*self.X*math.cos(x)))**3
         return (-F0 / (2*Pi))* a
 
-    def integral_solver(f):
+    def integral_solver(self,f):
         a = 0
         b = 2 * math.pi
 
         n = 1000
 
-        h = (a-b)/n
+        h = (b-a)/n
         total = h/2
-        sum = 0
-        for i in range(0,n):
-            sum += f(a +h*i)
+        sum =  f(a) + f(b)
+        for i in range(1,n):
+            sum += 2*f(a +h*i)
 
         total *= sum
         return total
 
 
-    def force(f):
-        return f
+    def force(self,f):
+        return self.integral_solver(f)
+
+    def get_pos(self , pos):
+        self.X = pos[0]
+        self.Z = pos[1]
 

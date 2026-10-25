@@ -2,6 +2,7 @@ import math
 import pygame
 
 from AtronomicalObjects.MassPoint import MassPoint
+from Math.Force import Force 
 
 WIDTH = 800
 HEIGHT = 600
@@ -14,12 +15,13 @@ class App:
         # Window settings
         self.width = WIDTH
         self.height = HEIGHT
+        self.force = Force()
 
         # Create window
         self.screen = pygame.display.set_mode((self.width, self.height))
         pygame.display.set_caption("Orbit around a thin ring simulation")
 
-        self.pointMass = MassPoint(50,50)
+        self.pointMass = MassPoint(15.0,15.0)
 
         # Clock for FPS
         self.clock = pygame.time.Clock()
@@ -31,10 +33,13 @@ class App:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
+    
+    
     def update(self):
-        self.pointMass.update([0.1,0])
+        self.force.get_pos(self.pointMass.give_pos())
+        self.pointMass.update([self.force.force(self.force.F_x) , self.force.force(self.force.F_z)])
 
-        
+
     def draw(self):
         # Fill background
         self.screen.fill((30, 30, 40))

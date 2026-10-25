@@ -2,17 +2,18 @@ import pygame
 
 class MassPoint:
     def __init__(self,xpos,zpos):
-        self.pos = [xpos,zpos]
-        self.velocity = [0,0]
-        self.acceleration = [0,0]
+        self.posReal = [xpos,zpos]
+        self.velocity = [0.0,0.0]
+        self.acceleration = [0.0,0.0]
         self.mass = 1
         self.radius = 20
         self.trail = []
         self.dt = 0.01
+        self.posScreen = [0,0]
 
 
     def draw(self,screen):
-        pygame.draw.circle(screen,"grey",self.pos,self.radius)
+        pygame.draw.circle(screen,"grey",self.posScreen,self.radius)
 
         if len(self.trail) > 1:
             pygame.draw.lines(
@@ -20,17 +21,34 @@ class MassPoint:
         )
 
     def update(self,force):
-        self.acceleration[0] = force[0]
-        self.acceleration[1] = force[1]
+        self.acceleration[0] = force[0]/self.mass
+        self.acceleration[1] = force[1]/self.mass
 
         self.velocity[0] += self.acceleration[0]* self.dt
         self.velocity[1] += self.acceleration[1]* self.dt
 
-        self.pos[0] += self.velocity[0]*self.dt
-        self.pos[1] += self.velocity[1]*self.dt
+        self.posReal[0] += self.velocity[0]*self.dt
+        self.posReal[1] += self.velocity[1]*self.dt
 
-        self.trail.append((self.pos[0],self.pos[1]))
-        self.trail = self.trail[-100:]
+
+        self.update_screen_pos()
+
+        self.trail.append((self.posScreen[0],self.posScreen[1]))
+        self.trail = self.trail[-5500:]
+
+        
+
+    def give_pos(self):
+        return self.posReal
+
+    def update_screen_pos(self):
+        center_x = 400
+        center_y = 300
+        scale = 1
+
+
+        self.posScreen[0] = ( center_x + self.posReal[0]  )*scale
+        self.posScreen[1] = ( center_y -self.posReal[1]) *scale
 
         
         
