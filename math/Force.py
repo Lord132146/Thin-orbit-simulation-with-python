@@ -1,14 +1,14 @@
 import math
 import numpy as np
 
-G = 1000.0
-M = 1000.0
+G = 1
+M = 1
 
-X = 10.0
-Z = 10.0
+X = 1.2
+Z = 0
 
-F0 = 100.00
-E0 = 100.0
+F0 = 1
+E0 = 1
 Pi = math.pi
 
 class Force:
@@ -26,15 +26,15 @@ class Force:
 
 
     def F_x(self,x):
-        if self.Z == 0:
-            return 0
+        #if self.Z == 0:
+            #return 0
         
         a = (math.cos(x)-self.X)/(math.sqrt(1+self.X**2+self.Z**2-2*self.X*math.cos(x)))**3
         return (F0 / (2*Pi))* a
 
     def F_z(self,x):
-        if self.Z == 0:
-            return 0
+        #if self.Z == 0:
+         #   return 0
         a = self.Z/(math.sqrt(1+self.X**2+self.Z**2-2*self.X*math.cos(x)))**3
         return (-F0 / (2*Pi))* a
 
@@ -60,4 +60,7 @@ class Force:
     def get_pos(self , pos):
         self.X = pos[0]
         self.Z = pos[1]
+
+    def give_pos(self):
+        return [X,Z]
 

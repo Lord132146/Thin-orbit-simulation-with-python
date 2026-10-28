@@ -21,7 +21,7 @@ class App:
         self.screen = pygame.display.set_mode((self.width, self.height))
         pygame.display.set_caption("Orbit around a thin ring simulation")
 
-        self.pointMass = MassPoint(15.0,15.0)
+        self.pointMass = MassPoint(self.force.give_pos()[0],self.force.give_pos()[1])
 
         # Clock for FPS
         self.clock = pygame.time.Clock()
@@ -29,6 +29,9 @@ class App:
         # Running state
         self.running = True
 
+
+        font = pygame.font.SysFont("Arial", 22)
+    
     def handle_events(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:

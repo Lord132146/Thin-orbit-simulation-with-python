@@ -3,7 +3,7 @@ import pygame
 class MassPoint:
     def __init__(self,xpos,zpos):
         self.posReal = [xpos,zpos]
-        self.velocity = [0.0,0.0]
+        self.velocity = [0.0,0.4]
         self.acceleration = [0.0,0.0]
         self.mass = 1
         self.radius = 20
@@ -34,7 +34,7 @@ class MassPoint:
         self.update_screen_pos()
 
         self.trail.append((self.posScreen[0],self.posScreen[1]))
-        self.trail = self.trail[-5500:]
+        self.trail = self.trail[-20000:]
 
         
 
@@ -44,11 +44,15 @@ class MassPoint:
     def update_screen_pos(self):
         center_x = 400
         center_y = 300
-        scale = 1
+        scale = 200
 
 
-        self.posScreen[0] = ( center_x + self.posReal[0]  )*scale
-        self.posScreen[1] = ( center_y -self.posReal[1]) *scale
+        self.posScreen[0] = center_x + self.posReal[0]  *scale
+        self.posScreen[1] =  center_y -self.posReal[1] *scale
+
+    def draw_text(screen,font ,text, x, y):
+        text_surface = font.render(text, True, (255, 255, 255))
+        screen.blit(text_surface, (x, y))
 
         
         
