@@ -1,19 +1,20 @@
 import pygame
 
 class MassPoint:
-    def __init__(self,xpos,zpos):
+    def __init__(self,xpos,zpos,color,radius):
         self.posReal = [xpos,zpos]
-        self.velocity = [0.0,0.4]
+        self.velocity = [0.422,0.422]
         self.acceleration = [0.0,0.0]
         self.mass = 1
-        self.radius = 20
+        self.radius = radius
         self.trail = []
         self.dt = 0.01
         self.posScreen = [0,0]
+        self.color = color
 
 
     def draw(self,screen):
-        pygame.draw.circle(screen,"grey",self.posScreen,self.radius)
+        pygame.draw.circle(screen,self.color,self.posScreen,self.radius)
 
         if len(self.trail) > 1:
             pygame.draw.lines(

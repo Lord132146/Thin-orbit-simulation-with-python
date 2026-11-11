@@ -4,8 +4,8 @@ import numpy as np
 G = 1
 M = 1
 
-X = 1.2
-Z = 0
+X = 0.0
+Z = 0.0
 
 F0 = 1
 E0 = 1

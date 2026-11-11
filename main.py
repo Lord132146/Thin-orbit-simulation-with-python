@@ -21,8 +21,9 @@ class App:
         self.screen = pygame.display.set_mode((self.width, self.height))
         pygame.display.set_caption("Orbit around a thin ring simulation")
 
-        self.pointMass = MassPoint(self.force.give_pos()[0],self.force.give_pos()[1])
-
+        self.pointMass = MassPoint(self.force.give_pos()[0],self.force.give_pos()[1],"grey",20)
+        self.endpoint1 = MassPoint(1,0,"green",5)
+        self.endpoint2 = MassPoint(-1,0,"green",5)
         # Clock for FPS
         self.clock = pygame.time.Clock()
 
@@ -31,7 +32,7 @@ class App:
 
 
         font = pygame.font.SysFont("Arial", 22)
-    
+
     def handle_events(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -41,6 +42,8 @@ class App:
     def update(self):
         self.force.get_pos(self.pointMass.give_pos())
         self.pointMass.update([self.force.force(self.force.F_x) , self.force.force(self.force.F_z)])
+        self.endpoint1.update_screen_pos()
+        self.endpoint2.update_screen_pos()
 
 
     def draw(self):
@@ -48,6 +51,8 @@ class App:
         self.screen.fill((30, 30, 40))
 
         self.pointMass.draw(self.screen)
+        self.endpoint1.draw(self.screen)
+        self.endpoint2.draw(self.screen)
 
 
         # Update display
