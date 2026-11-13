@@ -33,6 +33,10 @@ class App:
 
         font = pygame.font.SysFont("Arial", 22)
 
+    def start(self):
+        self.pointMass.Set_start_energy(self.force.potential(self.force.V))
+
+
     def handle_events(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -42,6 +46,7 @@ class App:
     def update(self):
         self.force.get_pos(self.pointMass.give_pos())
         self.pointMass.update([self.force.force(self.force.F_x) , self.force.force(self.force.F_z)])
+        self.pointMass.current_energy(self.force.potential(self.force.V))
         self.endpoint1.update_screen_pos()
         self.endpoint2.update_screen_pos()
 
@@ -58,6 +63,7 @@ class App:
         # Update display
         pygame.display.flip()
     def run(self):
+        self.start()
         while self.running:
             self.handle_events()
             self.update()

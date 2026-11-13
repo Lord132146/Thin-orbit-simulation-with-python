@@ -51,6 +51,17 @@ class MassPoint:
         self.posScreen[0] = center_x + self.posReal[0]  *scale
         self.posScreen[1] =  center_y -self.posReal[1] *scale
 
+    #initiall energy
+    def Set_start_energy(self,V):
+        T = (self.velocity[0]**2 + self.velocity[1]**2)/2
+        self.E0 = V+1
+        
+
+    def current_energy(self,V):
+        T = (self.velocity[0]**2 + self.velocity[1]**2)/2
+        
+        self.E = T + V 
+
     def draw_text(screen,font ,text, x, y):
         text_surface = font.render(text, True, (255, 255, 255))
         screen.blit(text_surface, (x, y))

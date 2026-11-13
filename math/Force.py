@@ -57,6 +57,9 @@ class Force:
     def force(self,f):
         return self.integral_solver(f)
 
+    def potential(self,f):
+        return self.integral_solver(f)
+    
     def get_pos(self , pos):
         self.X = pos[0]
         self.Z = pos[1]
