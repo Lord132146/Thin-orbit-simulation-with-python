@@ -54,16 +54,19 @@ class MassPoint:
     #initiall energy
     def Set_start_energy(self,V):
         T = (self.velocity[0]**2 + self.velocity[1]**2)/2
-        self.E0 = V+1
+    
+        self.E0 = V + T
+        
         
 
     def current_energy(self,V):
         T = (self.velocity[0]**2 + self.velocity[1]**2)/2
         
         self.E = T + V 
+        
 
-    def draw_text(screen,font ,text, x, y):
-        text_surface = font.render(text, True, (255, 255, 255))
+    def draw_text(self,screen,font , x, y):
+        text_surface = font.render(f"Energy ratio: {self.E/self.E0}", True, (255, 255, 255))
         screen.blit(text_surface, (x, y))
 
         

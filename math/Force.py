@@ -14,8 +14,8 @@ Pi = math.pi
 class Force:
     def __init__(self):
         self.center = [400,300]
-        self.X = 1.0
-        self.Z = 1.0
+        self.X = X
+        self.Z = Z
 
     #x is angle
     
