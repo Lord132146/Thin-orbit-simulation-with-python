@@ -3,7 +3,7 @@ import pygame
 class MassPoint:
     def __init__(self,xpos,zpos,color,radius):
         self.posReal = [xpos,zpos]
-        self.velocity = [0.422,0.422]
+        self.velocity = [0.0,0.0]
         self.acceleration = [0.0,0.0]
         self.mass = 1
         self.radius = radius
@@ -11,6 +11,7 @@ class MassPoint:
         self.dt = 0.01
         self.posScreen = [0,0]
         self.color = color
+        self.energyList = []
 
 
     def draw(self,screen):
@@ -37,7 +38,9 @@ class MassPoint:
         self.trail.append((self.posScreen[0],self.posScreen[1]))
         self.trail = self.trail[-20000:]
 
-        
+    #runge kutte method 
+    def update2(self,force):
+        pass
 
     def give_pos(self):
         return self.posReal
@@ -45,7 +48,7 @@ class MassPoint:
     def update_screen_pos(self):
         center_x = 400
         center_y = 300
-        scale = 200
+        scale = 100
 
 
         self.posScreen[0] = center_x + self.posReal[0]  *scale
@@ -66,8 +69,10 @@ class MassPoint:
         
 
     def draw_text(self,screen,font , x, y):
-        text_surface = font.render(f"Energy ratio: {self.E/self.E0}", True, (255, 255, 255))
+        self.energyList.append(self.E/self.E0)
+        text_surface = font.render(f"Energy ratio: {self.E/self.E0:.7f}", True, (255, 255, 255))
         screen.blit(text_surface, (x, y))
 
-        
+    def end(self):
+        print(f"Max energy: {max(self.energyList):.7f}\nMin energy: {min(self.energyList):.7f}")
         

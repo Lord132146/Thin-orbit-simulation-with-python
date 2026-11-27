@@ -4,8 +4,8 @@ import numpy as np
 G = 1
 M = 1
 
-X = 0.0
-Z = 0.0
+X = 2.0
+Z = 2.0
 
 F0 = 1
 E0 = 1
@@ -20,7 +20,7 @@ class Force:
     #x is angle
     
     def V(self,x):
-        a = 1/math.sqrt(1+self.X**2+self.Z**2-2*self.X*math.cos(x))
+        a = -1/math.sqrt(1+self.X**2+self.Z**2-2*self.X*math.cos(x))
 
         return (E0 / (2*Pi))* a
 

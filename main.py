@@ -73,6 +73,7 @@ class App:
 
             # Limit FPS
             self.clock.tick(60)
+        self.pointMass.end()
 
 
 
