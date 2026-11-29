@@ -4,8 +4,9 @@ import numpy as np
 G = 1
 M = 1
 
-X = 2.0
-Z = 2.0
+#change these for initiall postion
+X = 0.0
+Z = 0.5
 
 F0 = 1
 E0 = 1

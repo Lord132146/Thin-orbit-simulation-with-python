@@ -3,7 +3,7 @@ import pygame
 class MassPoint:
     def __init__(self,xpos,zpos,color,radius):
         self.posReal = [xpos,zpos]
-        self.velocity = [0.0,0.0]
+        self.velocity = [0.34,0.0]    #change here to get initiall velocity
         self.acceleration = [0.0,0.0]
         self.mass = 1
         self.radius = radius
@@ -74,5 +74,5 @@ class MassPoint:
         screen.blit(text_surface, (x, y))
 
     def end(self):
-        print(f"Max energy: {max(self.energyList):.7f}\nMin energy: {min(self.energyList):.7f}")
+        print(f"Max energy: {max(self.energyList):.7f}\nMin energy: {min(self.energyList):.7f}\nError: {(max(self.energyList)-min(self.energyList))/2:.7f}")
         
